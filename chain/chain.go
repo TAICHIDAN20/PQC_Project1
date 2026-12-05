@@ -1,11 +1,6 @@
 // Package chain is a deliberately small blockchain that uses the Merkle
 // signature scheme from package mss.
-//
-// It keeps only what the project needs to show: a canonical transaction
-// encoding, a transaction Merkle root, a simple proof of work, balances, and a
-// per-address set of spent one-time leaves. A second transaction from a used
-// leaf is rejected at submission, inside a block, and when the whole chain is
-// re-validated.
+
 package chain
 
 import (
@@ -20,18 +15,13 @@ import (
 )
 
 const (
-	// AddressLen is the length of a hex-encoded 32-byte Merkle root.
-	AddressLen = 64
-	// MaxDifficulty caps the proof of work at 24 leading zero bits.
+	AddressLen    = 64
 	MaxDifficulty = 24
-	// BlockInterval is the simulated spacing between blocks, in seconds.
 	BlockInterval = 10
 )
 
-// GenesisPrevHash is the all-zero previous hash of the genesis block.
 var GenesisPrevHash = strings.Repeat("0", 64)
 
-// Errors returned by the chain. Callers can classify them with errors.Is.
 var (
 	ErrMalformedTx         = errors.New("chain: malformed transaction")
 	ErrInvalidSignature    = errors.New("chain: invalid signature")
@@ -45,14 +35,7 @@ var (
 	ErrBadGenesis          = errors.New("chain: malformed genesis block")
 )
 
-// Transaction is a signed transfer.
-//
-// The signed payload is
-//
-//	"PQTX1" || u32(len(From)) || From || u32(len(To)) || To || i64(Amount)
-//
-// with big-endian integers. The leaf index is not in the payload: the MSS
-// signature starts with the index and the Merkle path authenticates it, so the
+// the MSS signature starts with the index and the Merkle path authenticates it, so the
 // validator reads it from the signature and requires it to match LeafIndex.
 type Transaction struct {
 	From      string

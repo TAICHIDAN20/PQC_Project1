@@ -1,13 +1,6 @@
 // Package mss implements a Merkle signature scheme (MSS) built on Winternitz
 // one-time signatures (W-OTS)
-//
-// A W-OTS key is 67 hash chains. Signing a 256-bit digest means revealing each
-// chain a number of steps given by the digest's base-16 digits (plus a checksum).
-// Because every signature reveals part of the chain, a key can be used only once.
-//
-// MSS turns 2^h one-time keys into a single 32-byte public key: a Merkle tree
-// whose leaves are the W-OTS public keys. A signature is the leaf index, the
-// W-OTS signature, and the h sibling hashes on the path to the root.
+
 package mss
 
 import (
@@ -21,21 +14,21 @@ import (
 )
 
 const (
-	// W is the Winternitz digit base: each digit is one base-16 value.
+	// Winternitz digit base
 	W = 16
-	// N is the hash size in bytes.
+	//hash size in bytes
 	N = 32
-	// Len1 is the number of message digits (256 bits / 4 bits).
+	// number of message digits (256 bits / 4 bits).
 	Len1 = 64
-	// Len2 is the number of checksum digits; the checksum is at most 960.
+	// number of checksum digits; the checksum is at most 960
 	Len2 = 3
-	// Len is the number of hash chains.
+	//number of hash chains.
 	Len = Len1 + Len2
 	// MaxSteps is the largest number of steps in a chain.
 	MaxSteps = W - 1
-	// WOTSSize is the size of a W-OTS signature: 67 * 32 = 2144 bytes.
+	// size of a W-OTS signature: 67 * 32 = 2144 bytes
 	WOTSSize = Len * N
-	// SigSize is the size of an MSS signature at height h: 4 + 2144 + 32*h.
+	// size of an MSS signature at height h: 4 + 2144 + 32*h
 	SigSize = 4 + WOTSSize
 	// MinHeight and MaxHeight bound the tree. Height 12 already means 4096 keys.
 	MinHeight = 1
@@ -241,9 +234,7 @@ func Verify(root, msg, sig []byte) bool {
 	return node == r
 }
 
-// ---------------------------------------------------------------------------
 // W-OTS
-// ---------------------------------------------------------------------------
 
 // secretAt derives chain i of leaf `index`: HMAC-SHA256(seed, 0x02 || index || i).
 func secretAt(seed [32]byte, index uint32, i int) [N]byte {
