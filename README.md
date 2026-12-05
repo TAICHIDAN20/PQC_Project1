@@ -2,14 +2,13 @@
 
 A small quantum-resistant blockchain in Go. Transactions are signed with a
 **Merkle signature scheme (MSS)** built on **Winternitz one-time signatures
-(W-OTS)**, implemented from scratch with the standard library only. No third-party
-modules, no network, no database.
+(W-OTS)**
 
 ## Run
 
 ```sh
 go test ./...        # 15 tests, two packages
-go run ./cmd/demo    # end-to-end demo, deterministic, ~1 second
+go run ./cmd/demo    # whole demo, deterministic, ~1 second
 ```
 
 Go 1.22 or newer.
@@ -20,7 +19,6 @@ Go 1.22 or newer.
 mss/       W-OTS (67 hash chains) + Merkle tree + stateful signer
 chain/     transactions, blocks, proof of work, state, validation, wallet
 cmd/demo   scripted demo: 1 transfer, 3 rejected attacks, size summary
-REPORT.docx / .pdf   two-page project report (fill in your name, ID, GitHub link)
 ```
 
 ## How it works
@@ -47,16 +45,10 @@ chain values to forge signatures for that leaf.
 
 ## Limitations
 
-Educational prototype, not production cryptography. The signer is stateful and
+This is only a project level prototype, not production cryptography. The signer is stateful and
 keeps its leaf counter **in memory**: restarting a wallet from the same seed starts
 at leaf 0 again, so a real system must persist `next_index` before signing. Keys
 are finite (`2^h` signatures), signatures are large (2,276 bytes at h=4), proof of
 work is trivial and there is no networking, no fees and no consensus. W-OTS here is
-the classic construction with a checksum, not W-OTS+ or SLH-DSA, and none of this
-has been audited.
+the classic construction with a checksum, real case can implement W-OTS+ or SLH-DSA.
 
-## References
-
-Merkle, *A Certified Digital Signature* (1979); Lamport, *Constructing Digital
-Signatures from a One Way Function* (1979); Hülsing et al., RFC 8391 (XMSS); NIST
-FIPS 205 (SLH-DSA).

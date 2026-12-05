@@ -1,10 +1,10 @@
 // Package mss implements a Merkle signature scheme (MSS) built on Winternitz
-// one-time signatures (W-OTS), from scratch and with the Go standard library
-// only.
+// one-time signatures (W-OTS)
 //
 // A W-OTS key is 67 hash chains. Signing a 256-bit digest means revealing each
 // chain a number of steps given by the digest's base-16 digits (plus a checksum).
 // Because every signature reveals part of the chain, a key can be used only once.
+//
 // MSS turns 2^h one-time keys into a single 32-byte public key: a Merkle tree
 // whose leaves are the W-OTS public keys. A signature is the leaf index, the
 // W-OTS signature, and the h sibling hashes on the path to the root.
@@ -35,8 +35,7 @@ const (
 	MaxSteps = W - 1
 	// WOTSSize is the size of a W-OTS signature: 67 * 32 = 2144 bytes.
 	WOTSSize = Len * N
-	// SigSize is the fixed part of an MSS signature: the 4-byte leaf index
-	// plus the W-OTS signature. Add 32*h for the authentication path.
+	// SigSize is the size of an MSS signature at height h: 4 + 2144 + 32*h.
 	SigSize = 4 + WOTSSize
 	// MinHeight and MaxHeight bound the tree. Height 12 already means 4096 keys.
 	MinHeight = 1
